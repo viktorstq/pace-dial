@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Calculate running pace, projected distance, and split milestones for 6-hour and timed endurance events."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Cpath d='M16 8v8l5 3' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <title>Pace Dial — Timed Event Pace Calculator</title>
+    <script type="module" crossorigin src="./assets/index-C6_hM_Aw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BLCIMul5.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Timed Endurance Calculator</p>
+          <h1>Pace Dial <span class="duration-badge" id="duration-badge">6h</span></h1>
+        </div>
+        <fieldset class="unit-toggle">
+          <legend class="visually-hidden">Distance unit</legend>
+          <button type="button" class="pill-btn" data-unit="km" aria-pressed="true">km</button>
+          <button type="button" class="pill-btn" data-unit="mi" aria-pressed="false">mi</button>
+        </fieldset>
+      </div>
+    </header>
+
+    <main class="container main-stack">
+      <section class="panel" aria-labelledby="settings-heading">
+        <h2 id="settings-heading" class="section-title">Event &amp; target</h2>
+
+        <div class="controls-grid">
+          <fieldset class="field-group">
+            <legend class="field-label">Event duration</legend>
+            <div class="preset-row">
+              <button type="button" class="chip-btn" data-duration="60" aria-pressed="false">
+                1h
+              </button>
+              <button type="button" class="chip-btn" data-duration="180" aria-pressed="false">
+                3h
+              </button>
+              <button type="button" class="chip-btn" data-duration="360" aria-pressed="true">
+                6h
+              </button>
+              <button type="button" class="chip-btn" data-duration="720" aria-pressed="false">
+                12h
+              </button>
+              <button type="button" class="chip-btn" data-duration="1440" aria-pressed="false">
+                24h
+              </button>
+              <button
+                type="button"
+                class="chip-btn"
+                id="custom-duration-btn"
+                data-duration="custom"
+                aria-pressed="false"
+                aria-expanded="false"
+                aria-controls="custom-duration-panel"
+              >
+                Custom
+              </button>
+            </div>
+
+            <div id="custom-duration-panel" class="custom-duration" hidden>
+              <div class="input-pair">
+                <label for="custom-hours">Hours</label>
+                <input
+                  id="custom-hours"
+                  type="number"
+                  min="0"
+                  max="168"
+                  step="1"
+                  value="6"
+                  inputmode="numeric"
+                />
+              </div>
+              <div class="input-pair">
+                <label for="custom-minutes">Minutes</label>
+                <input
+                  id="custom-minutes"
+                  type="number"
+                  min="0"
+                  max="59"
+                  step="1"
+                  value="0"
+                  inputmode="numeric"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="target-distance" class="field-label">
+              Target distance (<span id="target-unit-label">km</span>)
+            </label>
+            <div class="distance-input-wrap">
+              <input
+                id="target-distance"
+                type="number"
+                min="1"
+                max="500"
+                step="0.1"
+                value="60.0"
+                inputmode="decimal"
+                aria-describedby="target-distance-hint"
+              />
+              <span class="input-suffix" id="target-distance-suffix">km</span>
+            </div>
+            <p id="target-distance-hint" class="field-hint">
+              Enter a goal distance to compute the required pace.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Interactive pace dial">
+        <distance-slider id="pace-dial" duration="360" pace="6" unit="km"></distance-slider>
+      </section>
+
+      <section class="panel" aria-labelledby="splits-heading">
+        <h2 id="splits-heading" class="section-title">Milestone splits</h2>
+        <div class="table-scroll">
+          <table class="splits-table">
+            <caption class="visually-hidden">
+              Estimated checkpoint split times at the selected pace
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Milestone</th>
+                <th scope="col">Distance</th>
+                <th scope="col">Elapsed time</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="splits-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Pace Dial — built with native Web Components and zero runtime dependencies.</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
