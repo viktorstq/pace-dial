@@ -51,6 +51,11 @@ typings/
 # Output of 'npm pack'
 *.tgz
 
+# Vite / TypeScript build output
+dist/
+.vite/
+*.tsbuildinfo
+
 # Yarn Integrity file
 .yarn-integrity
 

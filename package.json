@@ -1,25 +1,29 @@
 {
   "name": "pace-dial",
-  "version": "1.0.0",
-  "description": "",
-  "main": "src/index.js",
-  "dependencies": {
-    "purecss": "^1.0.0",
-    "ramda": "^0.25.0"
+  "version": "2.0.0",
+  "description": "A running pace and distance calculator for timed endurance events",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
   },
   "devDependencies": {
-    "clean-webpack-plugin": "^4.0.0",
-    "css-loader": "^6.7.3",
-    "html-webpack-plugin": "^5.5.0",
-    "style-loader": "^3.3.1",
-    "webpack": "^5.75.0",
-    "webpack-cli": "^5.0.1",
-    "webpack-dev-server": "^4.11.1"
+    "@biomejs/biome": "^2.6.10",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^4.1.12"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "webpack-dev-server --open",
-    "build": "webpack"
+    "dev": "vite",
+    "start": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "check": "npm run typecheck && npm run lint && npm run test"
   },
   "author": "Viktor Stenqvist",
   "license": "MIT"
